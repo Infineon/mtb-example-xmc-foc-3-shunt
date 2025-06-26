@@ -160,7 +160,7 @@ void PMSM_FOC_ucProbe_CmdProcessing(void)
       XMC_FLASH_ProgramVerifyPage(motor_PI_config_addr, (uint32_t *)&PI_CONFIG); /*Address, data*/
 #if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
       XMC_FLASH_ProgramVerifyPage(Edl7151ParameterBlock_Addr, (uint32_t *)&Edl7151Reg); /*Address, data*/
-#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
+#else//#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
       XMC_FLASH_ProgramVerifyPage(Edl7141ParameterBlock_Addr, (uint32_t *)&Edl7141Reg); /*Address, data*/
 #endif
       /* Enable IRQ */
@@ -180,7 +180,7 @@ void PMSM_FOC_ucProbe_CmdProcessing(void)
      XMC_FLASH_ErasePage(motor_PI_config_addr);
 #if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
      XMC_FLASH_ErasePage(Edl7151ParameterBlock_Addr);
-#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
+#else//#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
      XMC_FLASH_ErasePage(Edl7141ParameterBlock_Addr);
 #endif
      /* Enable IRQ */
@@ -199,7 +199,7 @@ void PMSM_FOC_ucProbe_CmdProcessing(void)
 #if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
       EDL7151_MOTOR_PARAM_set_default();
       SystemVar.Edl7151Configured = 1;
-#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
+#else//#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
       EDL7141_MOTOR_PARAM_set_default();
       SystemVar.Edl7141Configured = 1;
 #endif

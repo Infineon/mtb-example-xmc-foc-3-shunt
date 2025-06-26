@@ -50,11 +50,8 @@
 #include "../ControlModules/pmsm_foc_functions.h"
 #include "../ControlModules/pmsm_foc_interface.h"
 #include "../Configuration/pmsm_foc_mcuhw_params.h"
-#if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
 #include "../MCUInit/6EDL_gateway.h"
 #include "../MCUInit/pmsm_foc_gpio.h"
-#endif
-
 
 /**
  * @addtogroup PMSM_FOC
@@ -86,7 +83,9 @@ typedef enum
   PMSM_FOC_MSM_ERROR               = (1 << 5), /*!< 0032 - ERROR  */
   PMSM_FOC_MSM_IDLE                = (1 << 6), /*!< 0064 - IDLE  */
   PMSM_FOC_MSM_IDLE_EXIT           = (1 << 7), /*!< 0127 - IDLE_EXIT  */
+#if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
   PMSM_FOC_MSM_OFF                 = (1 << 8), /*!< 0256 - OFF state  */
+#endif
 } PMSM_FOC_MSM_t;
 
 

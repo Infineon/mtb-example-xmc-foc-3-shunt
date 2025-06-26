@@ -123,7 +123,9 @@ typedef struct
             uint16_t UnderVoltage:1;
             uint16_t SpiError:1;
             uint16_t Nfault:1;
+#if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
             uint16_t OffState:1;
+#endif
         };
         uint16_t Value;
     } MaskedFault;
@@ -177,7 +179,9 @@ typedef struct
             uint16_t UnderVoltage:1;
             uint16_t SpiError:1;
             uint16_t Nfault:1;
+#if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
             uint16_t OffState:1;
+#endif
         };
         uint16_t Value;
     } EnableFault;

@@ -42,7 +42,7 @@ MTB_TYPE=COMBINED
 # configurations. If TARGET is manually edited, ensure TARGET_<BSP>.mtb with a
 # valid URL exists in the application, run 'make getlibs' to fetch BSP contents
 # and update or regenerate launch configurations for your IDE.
-TARGET=EVAL_6EDL7151_36V_1KW
+TARGET=EVAL_IMD700A_FOC_3SH
 
 # Name of application (used to derive name of final linked file).
 #

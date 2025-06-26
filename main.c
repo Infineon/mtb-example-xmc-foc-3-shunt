@@ -130,7 +130,7 @@ int main(void)
   EDL7151_FLASH_parameter_load();
   /* Initialize SPI interface with 6EDL7151, and 6EDL7151 related IO */
   EDL7151_Config_init();
-#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
+#else//#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
   /* load 6EDL7141 parameter from flash, set Edl7141Configured to 1 if load was succeed */
   EDL7141_FLASH_parameter_load();
   /* Initialize SPI interface with 6EDL7141, and 6EDL7141 related IO */

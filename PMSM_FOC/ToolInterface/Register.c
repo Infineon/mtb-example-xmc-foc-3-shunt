@@ -133,7 +133,9 @@ void MOTOR_PARAM_set_default(void)
   MotorParam.EnableFault.UnderVoltage = USER_VDC_UV_OV_PROTECTION;
   MotorParam.EnableFault.SpiError = 0;
   MotorParam.EnableFault.Nfault = 1;
+#if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
   MotorParam.EnableFault.OffState = 1;
+ #endif
 
   /*********************************************************************************************************************
    * Motor group

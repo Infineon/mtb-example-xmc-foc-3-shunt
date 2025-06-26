@@ -142,7 +142,9 @@ void PMSM_FOC_ErrorHandling(void)
       /* Clear the error when fault_clear flag is set */
       MotorVar.error_status &= (~PMSM_FOC_EID_NFAULT_FAULT);
     }
-    /******************************************************************************************************************
+   
+   #if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
+   /******************************************************************************************************************
      * Error handling for OFF State diagnostic Fault
      *****************************************************************************************************************/
     if ((MotorVar.error_status & PMSM_FOC_EID_OFF_STATE_DIAG)&& MotorVar.MaskedFault.OffState == 1)
@@ -153,7 +155,7 @@ void PMSM_FOC_ErrorHandling(void)
       SystemVar.OffState_fault = 0x3f;                           /* Clear the SystemVar.OffState_fault */
       PMSM_FOC_CTRL.msm_state = PMSM_FOC_MSM_IDLE;
     }
-
+    #endif
   }
 
   /* If all errors are cleared then go to STOP state */

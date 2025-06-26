@@ -81,11 +81,12 @@ void PMSM_FOC_SCL_ISR(void)
   /* Configure/status monitoring of 6EDL7141 through GUI*/
 #if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
   EDL7151_Update();
-#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
+#else 
   EDL7141_Update();
 #endif
   switch (PMSM_FOC_CTRL.msm_state)
   {
+#if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
   case PMSM_FOC_MSM_OFF:
     XMC_SCU_SetCcuTriggerLow(SCU_GENERAL_CCUCON_GSC80_Msk);    /* In case, the CCU8 module is initialized,Pull CCUCON signal to low to stop PWM */
     PMSM_FOC_OFF_STATE_GPIO_Init();                            /* Configure the GPIO pin for OFF state diagnostic */
@@ -107,10 +108,11 @@ void PMSM_FOC_SCL_ISR(void)
       PMSM_FOC_CTRL.msm_state = PMSM_FOC_MSM_IDLE;
     }
     break;
+#endif
   case PMSM_FOC_MSM_IDLE:
 #if (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7151_FOC_3SH)
     if ((SystemVar.ParamConfigured == 1) && (SystemVar.Edl7151Configured == 1))
-#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
+#else //#elif (MOTOR0_PMSM_FOC_BOARD == EVAL_6EDL7141_FOC_3SH)
       if ((SystemVar.ParamConfigured == 1) && (SystemVar.Edl7141Configured == 1))
 #endif
     {
